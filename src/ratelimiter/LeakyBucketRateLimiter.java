@@ -32,7 +32,7 @@ public class LeakyBucketRateLimiter implements RateLimiter{
     private static class LeakyBucket {
         private final int leakRatePerSecond;
         private long lastLeakTimeMillis;
-        private int leakCount;
+        private int leakCount;   // current water level
         private final int bucketCapacity;
 
         public LeakyBucket(int leakRatePerSecond, long currentTimeMillis, int bucketCapacity) {
