@@ -1,0 +1,53 @@
+classDiagram
+    direction TB
+
+    class RateLimiter {
+        <<interface>>
+        +boolean allowRequest(String userId)
+    }
+
+    class FixedWindowRateLimiter {
+        +boolean allowRequest(String userId)
+    }
+
+    class SlidingWindowRateLimiter {
+        +boolean allowRequest(String userId)
+    }
+
+    class TokenBucketRateLimiter {
+        +boolean allowRequest(String userId)
+    }
+
+    class LeakyBucketRateLimiter {
+        +boolean allowRequest(String userId)
+    }
+
+    class RateLimiterFactory {
+        +RateLimiter getRateLimiter(RateLimiterType type)
+    }
+
+    class RateLimiterService {
+        -RateLimiterFactory factory
+        -RateLimiter rateLimiter
+        +RateLimiterService(RateLimiterType type)
+        +boolean allowRequest(String userId)
+    }
+
+    class RateLimiterType {
+        <<enumeration>>
+        FIXED_WINDOW
+        SLIDING_WINDOW
+        TOKEN_BUCKET
+        LEAKY_BUCKET
+    }
+
+    RateLimiter .. FixedWindowRateLimiter
+    RateLimiter .. SlidingWindowRateLimiter
+    RateLimiter .. TokenBucketRateLimiter
+    RateLimiter .. LeakyBucketRateLimiter
+
+    RateLimiterFactory --> RateLimiter : creates
+    RateLimiterFactory --> RateLimiterType
+
+    RateLimiterService --> RateLimiterFactory : uses
+    RateLimiterService --> RateLimiter : delegates
